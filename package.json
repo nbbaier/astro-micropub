@@ -36,8 +36,8 @@
     "dev": "tsc --watch",
     "fix": "ultracite fix",
     "prepublishOnly": "bun run build",
-    "test": "vitest",
-    "test:coverage": "vitest --coverage",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:watch": "vitest --watch",
     "typecheck": "tsc --noEmit"
   },
