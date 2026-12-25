@@ -3,7 +3,7 @@
 ## Commands
 
 - **Build**: `bun run build` (runs `tsc`)
-- **Test**: `bun run test` (runs `vitest`). Single test: `bun x vitest test/unit/parsers.test.ts`
+- **Test**: `bun run test` (runs `vitest run`, exits when done). Single test: `bun x vitest run test/unit/parsers.test.ts`. Watch mode: `bun run test:watch`; never start it from an agent shell, it does not exit.
 - **Lint/Format**: `bun x ultracite fix` (uses Biome)
 - **Check**: `bun x ultracite check`
 - **Diagnose Ultracite setup**: `bun x ultracite doctor`
