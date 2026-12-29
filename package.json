@@ -41,6 +41,12 @@
     "test:watch": "vitest --watch",
     "typecheck": "tsc --noEmit"
   },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
+  },
   "dependencies": {
     "busboy": "^1.6.0",
     "gray-matter": "^4.0.3",
@@ -58,6 +64,6 @@
     "vitest": "^5.0.3"
   },
   "peerDependencies": {
-    "astro": "^4.14.0 || ^5.0.0 || ^6.0.0"
+    "astro": "^4.14.0 || ^5.0.0 || ^6.0.0 || ^7.0.0"
   }
 }
