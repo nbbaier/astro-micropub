@@ -72,7 +72,7 @@ This repo is kept free of known `bun audit` findings and that is enforced in CI.
 
 Notes for integrators:
 
-- `css-select` 7 is ESM-only, and svgo consumes it via `require(esm)`. Running svgo under Node therefore needs Node ≥ 22.12 (Astro 7 already requires ≥ 22.23.4, so this only matters if you bypass Astro's supported runtimes).
+- `css-select` 7 is ESM-only, and svgo consumes it via `require(esm)`. Running svgo under Node therefore needs Node ≥ 20.19 (Astro 7 already requires ≥ 22.23.4, so this only matters if you bypass Astro's supported runtimes).
 - The override can be dropped once svgo adopts `css-select` 7 upstream; check with `bun pm why css-select` whether the override is still needed.
 
 ## Development
