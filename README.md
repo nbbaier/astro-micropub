@@ -55,6 +55,26 @@ export default defineConfig({
 
 See the `/docs` folder for detailed documentation (coming soon).
 
+## Security
+
+This repo is kept free of known `bun audit` findings and that is enforced in CI. One transitive chain (`astro › svgo › css-select`) has no patched release inside svgo's declared dependency ranges, so this repo pins the fixed family via a scoped `overrides` entry. Overrides do **not** propagate from dependencies — bun and npm both only apply them from your project root — so if you install this package and want your own audit clean, add the same override to your root `package.json`:
+
+```json
+{
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
+  }
+}
+```
+
+Notes for integrators:
+
+- `css-select` 7 is ESM-only, and svgo consumes it via `require(esm)`. Running svgo under Node therefore needs Node ≥ 22.12 (Astro 7 already requires ≥ 22.23.4, so this only matters if you bypass Astro's supported runtimes).
+- The override can be dropped once svgo adopts `css-select` 7 upstream; check with `bun pm why css-select` whether the override is still needed.
+
 ## Development
 
 ```bash
